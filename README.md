@@ -4,6 +4,18 @@ Tabular Foundation Models (TFMs) represent an important advancement in the field
 
 Read MedRXiv Preprint: https://doi.org/10.64898/2026.11.23.26368797
 
+You can cite the dataset as: 
+
+```
+@misc{epochone2026tfmhealthcare,
+  author       = {{Epoch One}},
+  title        = {{Tabular Foundation Models (TFMs) Benchmark in WHO-informed Datasets}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/e1research/tfm-healthcare}},
+  note         = {GitHub repository, accessed December 7, 2026}
+}
+```
+
 This folder contains the datasets and model/analysis notebooks for the current multi-domain clinical tabular classification study. The study compares four tabular foundation models with two conventional baselines across ten binary classification datasets. A separate set of preprocessed dataset variants is retained for future studies and sensitivity analyses; those variants are not the inputs used for the current study.
 
 ## Folder guide
