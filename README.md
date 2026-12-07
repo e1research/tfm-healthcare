@@ -7,8 +7,8 @@ Read MedRXiv Preprint: https://doi.org/10.64898/2026.11.23.26368797
 You can cite the dataset as: 
 
 ```
-@misc{epochone2026tfmhealthcare,
-  author       = {{Epoch One}},
+@misc{hasan2026tfmhealthcare,
+  author       = {Hasan, Kazi Sakib},
   title        = {{Tabular Foundation Models (TFMs) Benchmark in WHO-informed Datasets}},
   year         = {2026},
   howpublished = {\url{https://github.com/e1research/tfm-healthcare}},
