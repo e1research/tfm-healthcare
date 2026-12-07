@@ -1,5 +1,7 @@
 # Tabular Foundation Models (TFMs) Benchmark in WHO-informed Datasets
 
+Tabular Foundation Models (TFMs) represent an important advancement in the field of AI and machine learning, offering the potential for general-purpose applications across diverse domains. As their adoption is expected to expand, rigorous evaluation of their performance across domain-specific tasks, particularly in healthcare, is essential to understanding their practical applicability and limitations. In this study, we benchmarked TFMs against two widely established machine learning baselines, XGBoost and Logistic Regression, across 10 healthcare datasets covering WHO-prioritized health conditions, including COPD, Alzheimer's disease, and heart disease. Furthermore, to facilitate transparency, reproducibility, and future research, we have publicly released the datasets through a this repository, enabling other researchers to independently investigate, validate, and extend our findings.
+
 This folder contains the datasets and model/analysis notebooks for the current multi-domain clinical tabular classification study. The study compares four tabular foundation models with two conventional baselines across ten binary classification datasets. A separate set of preprocessed dataset variants is retained for future studies and sensitivity analyses; those variants are not the inputs used for the current study.
 
 ## Folder guide
