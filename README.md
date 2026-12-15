@@ -1,6 +1,6 @@
 # Tabular Foundation Models (TFMs) Benchmark in WHO-informed Datasets
 
-**Research conducted by [Epoch One](https://e1research.github.io/epoch_one_web/)**
+**Research conducted by [Epoch One Team](https://e1research.github.io/epoch_one_web/)**.
 
 Tabular Foundation Models (TFMs) represent an important advancement in the field of AI and machine learning, offering the potential for general-purpose applications across diverse domains. As their adoption is expected to expand, rigorous evaluation of their performance across domain-specific tasks, particularly in healthcare, is essential to understanding their practical applicability and limitations. In this study, we benchmarked TFMs against two widely established machine learning baselines, XGBoost and Logistic Regression, across 10 healthcare datasets covering WHO-prioritized health conditions, including COPD, Alzheimer's disease, and heart disease. Furthermore, to facilitate transparency, reproducibility, and future research, we have publicly released the datasets through this repository, enabling other researchers to independently investigate, validate, and extend our findings.
 
