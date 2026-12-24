@@ -1,58 +1,152 @@
-# Tabular Foundation Models (TFMs) Benchmark in WHO-informed Datasets
+# A Multidimensional Benchmarking Framework for Tabular Foundation Models in Healthcare Predictive Analytics
 
-**Research conducted by [Epoch One Team](https://e1research.github.io/epoch_one_web/)**.
+This repository provides the complete experimental code, preprocessed datasets, and evaluation pipeline for benchmarking four tabular foundation models (TabFM, TabPFN, TabDPT, and TabICL) against classical machine learning baselines (Logistic Regression and XGBoost, alongside their Platt-recalibrated counterparts) across ten cleaned, natural-prevalence healthcare classification cohorts.
 
-Tabular Foundation Models (TFMs) represent an important advancement in the field of AI and machine learning, offering the potential for general-purpose applications across diverse domains. As their adoption is expected to expand, rigorous evaluation of their performance across domain-specific tasks, particularly in healthcare, is essential to understanding their practical applicability and limitations. In this study, we benchmarked TFMs against two widely established machine learning baselines, XGBoost and Logistic Regression, across 10 healthcare datasets covering WHO-prioritized health conditions, including COPD, Alzheimer's disease, and heart disease. Furthermore, to facilitate transparency, reproducibility, and future research, we have publicly released the datasets through this repository, enabling other researchers to independently investigate, validate, and extend our findings.
+The framework implements frozen 3-fold stratified cross-validation, leak-free training-prevalence thresholding for imbalanced cohorts, pooled out-of-fold evaluation, 20 standardized metrics, equal-weight composite evaluation (Clinical Model Evaluation Score, CMES), a unified Gaussian perturbation sweep (alpha from 0.00 to 0.50), a within-cohort data-efficiency scaling analysis (10% to 100%), and a classification threshold sensitivity analysis.
 
-The paper is currently under review in Healthcare Analytics journal. Read MedRXiv Preprint: https://doi.org/10.64898/2026.11.23.26368797
+---
 
-This folder contains the datasets and model/analysis notebooks for the current multi-domain clinical tabular classification study. The study compares four tabular foundation models with two conventional baselines across ten binary classification datasets. A separate set of preprocessed dataset variants is retained for future studies and sensitivity analyses; those variants are not the inputs used for the current study.
-
-## Folder guide
+## Repository Structure
 
 ```text
-GitHub/
-├── Datasets Used in Research/
-│   └── Preprocessed Data [Natural Class Ratio and Down Sample]/
-│       └── 10 preprocessed CSV files used by the study notebooks
-├── Additional Datasets/
-│   ├── Preprocessed Data [Balanced and Down Sample]/
-│   ├── Preprocessed Data [Balanced and Full Sample]/
-│   └── Preprocessed Data [Natural Class Ratio and Full Sample]/
-└── Model Codes/
-    ├── TabDPT_Codes.ipynb
-    ├── TabFM_Codes.ipynb
-    ├── TabICL_Codes.ipynb
-    ├── TabPFN_Codes.ipynb
-    └── XGBoost_LogiReg_Codes.ipynb
-    └── Aggregation_Composites_StatAnalysis.ipynb
+├── preprocessed_datasets/            # Ten cleaned, natural-prevalence clinical cohorts
+├── codes/           
+├── Baseline_Codes.py                 # Runs Logistic Regression and XGBoost (uncalibrated and calibrated)
+├── TabFM_Codes.py                    # Runs TabFM across all ten benchmark datasets
+├── TabPFN_Codes.py                   # Runs TabPFN across all ten benchmark datasets
+├── TabDPT_Codes.py                   # Runs TabDPT across all ten benchmark datasets
+├── TabICL_Codes.py                   # Runs TabICL across all ten benchmark datasets
+├── Figures_and_Tables.py             # Generates Tables 1, 5-13 and Figures 1-8, 11
+├── LogiReg_XGBoost_Scaling.py        # Runs scaling analysis for Logistic Regression and XGBoost
+├── TabFM_Scaling.py                  # Runs scaling analysis for TabFM
+├── TabPFN_Scaling.py                 # Runs scaling analysis for TabPFN
+├── TabDPT_Scaling.py                 # Runs scaling analysis for TabDPT
+├── TabICL_Scaling.py                 # Runs scaling analysis for TabICL
+├── Scaling_Plot.py                   # Generates Figure 9 (Scaling Curves)
+├── Sensitivity_Analysis.py           # Generates Figure 10 (Threshold Sensitivity Analysis)
+└── README.md
 ```
 
-All CSVs use `sex` as the first feature column and `outcome` as the final target column. `sex` is encoded 0 for female and 1 for male; `outcome` is binary (0 negative, 1 positive). Remaining categorical features are integer label-encoded. Missing predictor values are retained in the CSVs and imputed inside each training fold by the model code.
+---
 
-## Models and notebooks
+## Step-by-Step Replication Guide (Google Colab)
 
-| Notebook | Models | Result CSVs produced |
-|---|---|---|
-| `Model Codes/TabPFN_Codes.ipynb` | TabPFN v2 | `TabPFN_Results.csv` |
-| `Model Codes/TabICL_Codes.ipynb` | TabICL | `TabICL_Results.csv` |
-| `Model Codes/TabFM_Codes.ipynb` | TabFM v1.0.0 | `TabFM_Results.csv` |
-| `Model Codes/TabDPT_Codes.ipynb` | TabDPT v1.3 | `TabDPT_Results.csv` |
-| `Model Codes/XGBoost_LogiReg_Codes.ipynb` | XGBoost and Logistic Regression | `XGBoost_Results.csv`, `LogisticRegression_Results.csv` |
+All scripts are self-contained and designed to execute in single Google Colab cells. A GPU runtime (T4, V100, or A100) is strongly recommended for tabular foundation models.
 
-The notebooks are written for Google Colab. Each starts by defining `/content/` paths for the ten CSVs. Upload the ten files from the study dataset folder to the Colab session so each path resolves, then run the notebooks (different session preferred to avoid dependency class in TFMs). Alternatively, edit the first notebook cell to point to the uploaded files’ actual paths. The notebooks install their required packages in setup cells; use a GPU runtime for the foundation-model notebooks where available. TabPFN downloads its pretrained checkpoint as part of setup. Model weights and hardware can affect runtime and exact results.
+### Step 0: Environment Setup and Data Placement
 
-Use the files in `Datasets Used in Research/Preprocessed Data [Natural Class Ratio and Down Sample]/` for the current study. Run the .ipynb files accordingly in `Model Codes/`, and it will generate excel/csv files of each model performance. Then use the `Model Codes/Aggregation_Composites_StatAnalysis.ipynb` to generate the tables.
+1. Open a new Google Colab notebook and select **Runtime > Change runtime type > T4 GPU** (or higher).
+2. Clone this repository or upload the ten cleaned CSV files from the `Preprocessed Datasets/` folder directly into the Colab root directory (`/content/`):
+   - `alzheimers_disease_data_preprocessed.csv`
+   - `arrhythmia_data_preprocessed.csv`
+   - `autism_screening_data_preprocessed.csv`
+   - `copd_data_preprocessed.csv`
+   - `diabetes_data_preprocessed.csv`
+   - `heart_disease_uci_preprocessed.csv`
+   - `hepatitis_c_data_preprocessed.csv`
+   - `liver_patient_preprocessed.csv`
+   - `stroke_data_preprocessed.csv`
+   - `thyroid_disease_data_preprocessed.csv`
+3. Install required baseline packages:
+   ```bash
+   pip install optuna xgboost scikit-learn scipy pandas numpy matplotlib
+   ```
+4. For each tabular foundation model, install its respective pinned environment as instructed inside each model script.
 
-## Additional datasets
+---
 
-`Additional Datasets/` contains other versions of the same ten preprocessed datasets:
+### Step 1: Execute Primary Benchmark Models
 
-- **Balanced and Full Sample:** majority-class downsampling was applied to balance the classes, while keeping all available minority-class examples. Use this when a future analysis needs more rows but a balanced target.
-- **Balanced and Down Sample:** a smaller balanced version, capped at 700 rows where possible. Use for future compute-limited or controlled-size comparisons.
-- **Natural Class Ratio and Full Sample:** the full deduplicated preprocessed samples, retaining each dataset’s observed class distribution. Use for future studies that need the original natural imbalance or to test how conclusions change with sample size and class balance.
+Run the following scripts in Colab to fit all models across the ten cohorts, perform inner-fold hyperparameter tuning and recalibration for baselines, inject the unified Gaussian perturbation grid, and archive all outputs. Each script saves three files per model: `<Model>_Results.csv`, `<Model>_Noise_Grid.csv`, and `<Model>_Predictions.csv`.
 
-`Original Dataset Source Links.docx` provides the original datasets' source links. 
+1. **Classical Baselines:**
+   - Execute `Baseline_Codes.py` in Colab.
+   - Tunes Logistic Regression and XGBoost via 100 Optuna trials over 3 inner folds, fits training-fold Platt calibrators via internal 3-fold cross-validation, and saves output files for `Logistic Regression`, `XGBoost`, `LogReg_Calibrated`, and `XGBoost_Calibrated`.
 
+2. **Tabular Foundation Models (run each script in order):**
+   - Execute `TabFM_Codes.py` to evaluate TabFM.
+   - Execute `TabPFN_Codes.py` to evaluate TabPFN.
+   - Execute `TabDPT_Codes.py` to evaluate TabDPT.
+   - Execute `TabICL_Codes.py` to evaluate TabICL.
 
+*Note: All output files will be saved in `/content/`.*
 
+---
+
+### Step 2: Generate Primary Figures, Tables, and Statistical Tests
+
+Once all six primary model outputs (and the two calibrated baselines) are present in `/content/`:
+
+1. Execute `Figures_and_Tables.py`.
+2. This script automatically:
+   - Audits all CSV files for completeness and zero missing values.
+   - Computes equal-weight CMES (FCS = 1 - FC) and builds `Composite_Results.csv` and `Noise_Grid_All_Models.csv`.
+   - Executes the omnibus Friedman test, Kendall's W, and post-hoc Wilcoxon tests with Holm-Bonferroni correction for both primary and Platt-recalibrated baseline comparisons.
+   - Exports formatted summary CSVs: Table 1 (Cohort Stratification), Table 5 (20-Metric Aggregation), Table 6 (Metric Win Counts), Tables 7-9 (Primary Statistical Comparisons), Tables 10-11 (Recalibrated Baseline Comparisons), Table 12 (Sample-Size Ordering), and Table 13 (Perturbation Spectrum).
+   - Generates and saves high-resolution publication figures (PNG and PDF):
+     - **Figure 1:** Overall CMES Heatmap, Paired Gains, and Rank Distributions.
+     - **Figure 2:** Dimension-Specific Composite Profiles (FCS, PPCS, PCCS, RCS).
+     - **Figure 3:** Pooled Out-of-Fold AUROC (with 95% Bootstrap CIs), Sensitivity vs. Specificity, and PPV vs. NPV.
+     - **Figure 4:** Calibration Error (ECE bubble size), Brier Score, NLL Distributions, and Calibration Slope vs. Intercept.
+     - **Figure 5:** Disparate Impact by Dataset (0.80 threshold), Mean Disparity Heatmap, and Fairness vs. Discrimination.
+     - **Figure 6:** Robustness to Feature Noise at alpha = 0.10.
+     - **Figure 7:** Critical-Difference Diagram, Holm-Adjusted p-Value Matrix, and Rank Trajectories.
+     - **Figure 8:** Performance Across Cohort Sample Size N (251 to 4,908).
+     - **Figure 11:** Unified Perturbation-Magnitude Sweep across alpha in [0.00, 0.50].
+
+---
+
+### Step 3: Run Data-Efficiency Scaling Analysis (10% to 100%)
+
+To evaluate few-shot sample efficiency across moderate (Alzheimers), imbalanced (Thyroid), and severely imbalanced (Stroke) clinical regimes:
+
+1. Execute the scaling scripts for each model family:
+   - Run `LogiReg_XGBoost_Scaling.py` (evaluates Logistic Regression and XGBoost across 10%, 30%, 50%, 70%, and 100% training subsets on fixed 20% test partitions).
+   - Run `TabFM_Scaling.py`.
+   - Run `TabPFN_Scaling.py`.
+   - Run `TabDPT_Scaling.py`.
+   - Run `TabICL_Scaling.py`.
+2. Execute `Scaling_Plot.py`:
+   - Aggregates test-set F1-score trajectories across all training subsets.
+   - Generates and saves **Figure 9** (`scaling_analysis.png` and `.pdf`).
+
+---
+
+### Step 4: Run Classification Threshold Sensitivity Analysis
+
+To verify that the prevalence-aware threshold rule for imbalanced cohorts (Stroke, Thyroid, Hepatitis) does not artificially alter model rankings:
+
+1. Ensure the six primary `<Model>_Predictions.csv` files are located in `/content/`.
+2. Execute `Sensitivity_Analysis.py`.
+3. This script:
+   - Evaluates nine threshold rules strictly on Stroke, Thyroid, and Hepatitis (0.5x, 0.75x, 1.0x [primary], 1.25x, 1.5x, 2.0x training prevalence, and fixed cutoffs 0.20, 0.30, and 0.50), while keeping the other seven cohorts fixed at 0.50.
+   - Evaluates all threshold-dependent pooled out-of-fold metrics with zero retraining.
+   - Confirms that fixed 0.50 creates undefined metrics on Stroke due to zero positive predictions, whereas prevalence-aware cutoffs maintain complete cohort validity.
+   - Generates and saves **Figure 10** (`f_threshold_robustness.png` and `.pdf`).
+
+---
+
+## Hardware and Dependencies
+
+- **Operating System:** Ubuntu 22.04 LTS (tested on Google Colab).
+- **Python Version:** 3.10+
+- **Key Libraries:**
+  - `torch >= 2.0.0`
+  - `optuna >= 3.3.0`
+  - `xgboost >= 1.7.0`
+  - `scikit-learn >= 1.3.0`
+  - `scipy >= 1.11.0`
+  - `pandas >= 2.0.0`
+  - `numpy >= 1.24.0`
+  - `matplotlib >= 3.7.0`
+- **Tabular Foundation Model Packages:**
+  - TabFM: `tabfm == 1.0.0`
+  - TabPFN: `tabpfn == 2.0.0`
+  - TabDPT: `tabdpt == 1.3`
+  - TabICL: `tabicl == 2.0`
+
+---
+
+## License and Ethical Compliance
+
+All datasets used in this study are secondary, de-identified public healthcare datasets obtained from the UCI Machine Learning Repository and Kaggle, utilized in strict compliance with their open-access licenses. Institutional review board approval and patient informed consent were exempt under applicable regulations.
