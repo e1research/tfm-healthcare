@@ -9,6 +9,7 @@ The framework implements frozen 3-fold stratified cross-validation, leak-free tr
 ## Repository Structure
 
 ```text
+├── raw_predictions/                  # All csv files related to model results, predictions, noise grid, etc.
 ├── preprocessed_datasets/            # Ten cleaned, natural-prevalence clinical cohorts
 ├── codes/           
 ├── Baseline_Codes.py                 # Runs Logistic Regression and XGBoost (uncalibrated and calibrated)
